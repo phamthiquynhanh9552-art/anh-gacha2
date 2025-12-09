@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Gacha chọn người trúng thưởng</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #ffeef7;
+      padding: 20px;
+    }
+    .box {
+      max-width: 450px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    textarea, input, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+    button {
+      background: #ff7ac4;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .result {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      background: #fff3fd;
+      border: 1px solid #ffc9f0;
+      border-radius: 12px;
+    }
+    .winner {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d6007f;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2 style="text-align:center;">🎀 Gacha chọn người trúng thưởng</h2>
+
+  <textarea id="memberList" rows="6" placeholder="Hoa
+Lan
+Mai
+Tùng"></textarea>
+
+  <input id="prizeName" value="hẹn gặp lại nơi gió tây"/>
+
+  <button id="rollBtn">🎰 Quay xem ai trúng</button>
+
+  <div class="result" id="resultBox">
+    <div class="winner" id="winnerName"></div>
+    <div id="winnerPrize"></div>
+  </div>
+
+  <h3>Lịch sử:</h3>
+  <ul id="history"></ul>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const btn = document.getElementById("rollBtn");
+
+  btn.addEventListener("click", () => {
+    const raw = document.getElementById("memberList").value;
+    const prize = document.getElementById("prizeName").value.trim();
+
+    // Split dòng an toàn trên mọi thiết bị
+    const members = raw
+      .split(/\r?\n/)
+      .map(x => x.trim())
+      .filter(x => x !== "");
+
+    if (members.length === 0) return;
+
+    const winner = members[Math.floor(Math.random() * members.length)];
+
+    // Hiển thị
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("winnerName").textContent = `🎉 ${winner} 🎉`;
+    document.getElementById("winnerPrize").textContent = `Trúng: ${prize}`;
+
+    // Lịch sử
+    const li = document.createElement("li");
+    li.textContent = `${winner} — trúng ${prize}`;
+    document.get
